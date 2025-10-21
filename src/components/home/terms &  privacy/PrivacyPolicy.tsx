@@ -1,6 +1,5 @@
 import React from "react";
 import PageHeader from "../../shared/pageHeader";
-import { PLATFORM_NAME, PLATFORM_DOMAIN, PLATFORM_LINK, SUPPORT_TEAM } from "../../../config/config";
 
 const PrivacyPolicy: React.FC = () => {
   return (
@@ -14,27 +13,27 @@ const PrivacyPolicy: React.FC = () => {
           {/* Title */}
           <div className="mb-6">
             <h1 className="text-2xl font-semibold text-gray-800 mb-2">
-              {PLATFORM_NAME} Privacy Policy
+              Canditech Privacy Policy
             </h1>
             <hr className="border-gray-300" />
           </div>
 
           {/* Intro paragraphs */}
           <p className="mb-4 text-gray-700">
-            We, {PLATFORM_NAME} Ltd., and our corporate affiliates (
-            <strong>{PLATFORM_NAME}</strong>, <strong>we</strong>, <strong>us</strong>
+            We, Canditech Ltd., and our corporate affiliates (
+            <strong>Canditech</strong>, <strong>we</strong>, <strong>us</strong>
             , or <strong>our</strong>), are committed to respect your privacy
             rights. This Privacy Policy (<strong>Policy</strong>) explains how
             we use personal data (<strong>Personal Data</strong>) we collect or
             receive from or about you, and related rights when you access and
             use our website{" "}
             <a
-              href={PLATFORM_LINK}
+              href="https://canditech.io/"
               className="text-blue-600 underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {PLATFORM_DOMAIN}/
+              canditech.io/
             </a>{" "}
             (the <strong>Site</strong>) and our online candidate screening
             platform (the <strong>Platform</strong>).
@@ -46,7 +45,7 @@ const PrivacyPolicy: React.FC = () => {
             into contact with us, use our Platform when you apply for a job (
             <strong>Candidate</strong>), or when you act on behalf of our
             corporate customer that uses the Platform for recruitment and hiring
-            (<strong>Customer</strong>). At {PLATFORM_NAME}, we care a great deal
+            (<strong>Customer</strong>). At Canditech, we care a great deal
             about privacy. This is why, for our own purposes, we mainly use
             anonymized, statistical, or unidentified data about Candidates.
             Other than that, we will process Candidates' data on behalf of our
@@ -71,20 +70,20 @@ const PrivacyPolicy: React.FC = () => {
               </strong>
               <p className="mt-2">
                 In general, <strong>Personal Data</strong> means information
-                that can be used to identify a person. {PLATFORM_NAME} collects
+                that can be used to identify a person. Canditech collects
                 Personal Data regarding its Visitors, Candidates, and Customers
                 as follows, and for the following purposes:
               </p>
 
               <p className="mt-2">
-                {PLATFORM_NAME} is the data controller of the Personal Data collected
+                Canditech is the data controller of the Personal Data collected
                 through our Site. For any privacy-related inquiries regarding
                 our site, you can contact us at{" "}
                 <a
-                  href={`mailto:${SUPPORT_TEAM}`}
+                  href="mailto:support@canditech.io"
                   className="text-blue-600 underline"
                 >
-                  {SUPPORT_TEAM}
+                  support@canditech.io
                 </a>
                 . For any personal data which is collected through our Platform,
                 we act as a Data Processor on behalf of the potential employer.
@@ -203,14 +202,14 @@ const PrivacyPolicy: React.FC = () => {
           </p>
 
           <div className="mt-6 text-gray-700">
-            <span>© 2025 -</span> <strong>{PLATFORM_NAME}</strong>
+            <span>© 2025 -</span> <strong>Canditech</strong>
           </div>
         </div>
       </main>
       {/* Footer */}
       <footer className="bg-gray-100 border-t py-6 text-center text-sm text-gray-600">
         <p>Last updated: September 1, 2025</p>
-        <p className="mt-2">&copy; 2025 – {PLATFORM_NAME}</p>
+        <p className="mt-2">&copy; 2025 – Canditech</p>
       </footer>
     </div>
   );

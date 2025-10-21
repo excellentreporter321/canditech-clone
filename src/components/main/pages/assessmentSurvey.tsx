@@ -81,6 +81,7 @@ export default function AssessmentSurvey() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    console.log("Submitted answers:", answers);
     navigate("/assessment-done");
   };
 

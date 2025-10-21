@@ -12,7 +12,8 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
 const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();
-  setLoginData({ email: "", password: "" });
+    console.log("Logging in:", loginData);
+    setLoginData({ email: "", password: "" });
 };
 
   return (

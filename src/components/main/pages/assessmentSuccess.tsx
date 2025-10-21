@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import PageHeader from "../../shared/pageHeader";
-import { SUPPORT_TEAM } from "../../../config/config";
 
 export default function AssessmentSuccessPage() {
   return (
@@ -48,10 +47,10 @@ export default function AssessmentSuccessPage() {
           <div className="text-sm text-gray-600">
             <p>If you had any technical issues, please contact us:</p>
             <a
-              href={`mailto:${SUPPORT_TEAM}`}
+              href="mailto:support@canditech.io"
               className="text-[#6c5ce7] underline hover:text-[#5a4ed0]"
             >
-              {SUPPORT_TEAM}
+              support@canditech.io
             </a>
           </div>
         </div>

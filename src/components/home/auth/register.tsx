@@ -6,7 +6,7 @@ const RegisterPage: React.FC = () => {
   const [userCountry, setUserCountry] = useState<string | null>(null);
   const [isRestricted, setIsRestricted] = useState(false);
 
-  const restrictedCountries = ["BD", "IN", "PK"]; // Bangladesh, India, Pakistan (ISO codes)
+  const restrictedCountries = ["BD", "IN", "PK"]; 
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -16,6 +16,7 @@ const RegisterPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isRestricted) return;
+    console.log("Registering:", registerData);
     setRegisterData({ fullName: "", email: "", password: "" });
   };
 
@@ -60,10 +61,10 @@ const RegisterPage: React.FC = () => {
           >
             <h1 className="text-lg font-medium text-gray-800 mb-6">Create your account</h1>
 
-            {/* Server Issue Notice */}
+            {/* Location restriction notice */}
             {isRestricted && (
               <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
-                Server Issue!
+                Registration is not allowed from your country.
               </div>
             )}
 

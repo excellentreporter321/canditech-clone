@@ -1,6 +1,5 @@
 import React from "react";
 import PageHeader from "../../shared/pageHeader";
-import { PLATFORM_NAME, PLATFORM_LINK, PLATFORM_DOMAIN } from "../../../config/config";
 
 const Terms: React.FC = () => {
   return (
@@ -14,15 +13,15 @@ const Terms: React.FC = () => {
         <div className="px-6 py-8 text-[#424242] max-w-5xl mx-auto leading-relaxed">
           {/* Title */}
           <h1 className="text-2xl font-semibold mb-4">
-            {PLATFORM_NAME} Terms of Use
+            Canditech Terms of Use
           </h1>
           <hr className="border-gray-300 mb-6" />
 
           {/* Intro */}
           <p className="mb-6 text-sm">
             These Terms of Use ("<strong>Terms</strong>") constitute a binding
-            agreement between you and us, {PLATFORM_NAME} Ltd. ("
-            <strong>{PLATFORM_NAME}</strong>" or "<strong>we</strong>" or "
+            agreement between you and us, Canditech Ltd. ("
+            <strong>Canditech</strong>" or "<strong>we</strong>" or "
             <strong>us</strong>"), the owner and operator of this website, and
             govern your access to and use of our Platform (as defined below).
             Please read them carefully before using the Platform, as any use you
@@ -48,10 +47,10 @@ const Terms: React.FC = () => {
                 <li>
                   <b>Platform</b> means our website (
                   <a
-                    href={PLATFORM_LINK}
+                    href="https://canditech.io"
                     className="text-blue-600 underline"
                   >
-                    {PLATFORM_DOMAIN}
+                    canditech.io
                   </a>
                   ) and online platform, which provides a technological solution
                   for Candidate screening.
@@ -85,7 +84,7 @@ const Terms: React.FC = () => {
                   will help you find a job...
                 </li>
                 <li>
-                  Subject to your compliance with these Terms, {PLATFORM_NAME} grants
+                  Subject to your compliance with these Terms, Canditech grants
                   you a personal, limited license...
                 </li>
                 <li>You warrant that you will participate honestly...</li>
@@ -113,7 +112,7 @@ const Terms: React.FC = () => {
                   but not limited to any inventions, patents, trademarks,
                   service marks, trade dress, trade secrets, copyright, moral
                   rights, know-how, or any other proprietary rights, are owned
-                  by {PLATFORM_NAME}.
+                  by Canditech.
                 </li>
                 <li>
                   You shall not attempt to, nor allow any third party to,
@@ -122,12 +121,12 @@ const Terms: React.FC = () => {
                 </li>
                 <li>
                   Nothing in these Terms shall be construed as granting any
-                  license or right to use any {PLATFORM_NAME} trademarks without our
+                  license or right to use any Canditech trademarks without our
                   prior written permission.
                 </li>
                 <li>
                   All rights not expressly granted to you in these Terms are
-                  reserved by {PLATFORM_NAME} and its licensors.
+                  reserved by Canditech and its licensors.
                 </li>
               </ol>
             </li>
@@ -142,7 +141,7 @@ const Terms: React.FC = () => {
                   express or implied.
                 </li>
                 <li>
-                  {PLATFORM_NAME} disclaims all warranties, including but not limited
+                  Canditech disclaims all warranties, including but not limited
                   to implied warranties of merchantability, fitness for a
                   particular purpose, non-infringement, or course of
                   performance.
@@ -165,13 +164,13 @@ const Terms: React.FC = () => {
               <ol className="list-decimal ml-6 mt-2 text-sm space-y-2">
                 <li>
                   To the maximum extent permitted by applicable law, in no event
-                  shall {PLATFORM_NAME}, its affiliates, directors, employees, agents,
+                  shall Canditech, its affiliates, directors, employees, agents,
                   or licensors be liable for any indirect, incidental, special,
                   consequential, or punitive damages, including loss of profits,
                   data, or goodwill.
                 </li>
                 <li>
-                  Without derogating from the above, {PLATFORM_NAME}’s total aggregate
+                  Without derogating from the above, Canditech’s total aggregate
                   liability for any claims arising out of or related to these
                   Terms or the use of the Platform shall not exceed USD 100.
                 </li>
@@ -189,7 +188,7 @@ const Terms: React.FC = () => {
               <ol className="list-decimal ml-6 mt-2 text-sm space-y-2">
                 <li>
                   These Terms constitute the entire agreement between you and
-                  {PLATFORM_NAME} regarding your use of the Platform.
+                  Canditech regarding your use of the Platform.
                 </li>
                 <li>
                   We may revise these Terms at any time by posting an updated
@@ -203,7 +202,7 @@ const Terms: React.FC = () => {
                   full force and effect.
                 </li>
                 <li>
-                  No waiver by {PLATFORM_NAME} of any breach of any term shall be
+                  No waiver by Canditech of any breach of any term shall be
                   deemed a waiver of any prior or subsequent breach.
                 </li>
                 <li>
@@ -219,7 +218,7 @@ const Terms: React.FC = () => {
       {/* Footer */}
       <footer className=" py-6 text-center text-sm text-gray-600">
         <p>Last updated: September 1, 2025</p>
-        <p className="mt-2">&copy; 2025 – {PLATFORM_NAME}</p>
+        <p className="mt-2">&copy; 2025 – Canditech</p>
       </footer>
     </div>
   );

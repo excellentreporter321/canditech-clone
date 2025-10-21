@@ -1,15 +1,8 @@
-import React, {useEffect} from "react";
+import React from "react";
 import AssessmentForm from "./assessmentForm/assessmentForm";
 import Banner from "./banner/banner";
-import { OPEN_QUESTION, CHOICE_QUESTION, VIDEO_QUESTION, assessmentDetails, SUPPORT_TEAM } from "../../config/config";
 
 const Home: React.FC = () => {
-  const assessment = assessmentDetails[0];
-
-  useEffect(() => {
-    //  Call Load Endpoint
-  }, []);
-
   return (
     <div>
       {/* Banner section */}
@@ -34,28 +27,28 @@ const Home: React.FC = () => {
             tab has been closed.
           </li>
           <li>Don’t open the test in more than one tab at the same time.</li>
-          {/* <li>
+          <li>
             This assessment contains Excel questions accessed via Google Sheets. &nbsp; 
             <a href="#" className="text-blue-600 underline">
               Click here 
             </a>&nbsp;
             to check compatibility.
-          </li> */}
+          </li>
           <li>
             This assessment contains a video question. Ensure your camera and
             microphone work before starting.
           </li>
-          {/* <li>
+          <li>
             If you face technical issues, refresh the browser. Answers will be
             saved. For persistent issues, contact &nbsp; 
             <a
-              href={`mailto:${SUPPORT_TEAM}`}
+              href="mailto:support@canditech.io"
               className="text-blue-600 underline"
             >
-              {SUPPORT_TEAM}
+              support@canditech.io
             </a>
             .
-          </li> */}
+          </li>
         </ul>
       </section>
 
@@ -91,31 +84,31 @@ const Home: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {
-                  assessment.allSteps.map((value: any, index: number) => {
-                    const openQuestionCount = value.questions.filter((data: any) => data.questionType == OPEN_QUESTION).length;
-                    const choiceQuestionCount = value.questions.filter((data: any) => data.questionType == CHOICE_QUESTION).length;
-                    const videoQuestionCount = value.questions.filter((data: any) => data.questionType == VIDEO_QUESTION).length;
-
-                    return (
-                      <tr className="border-b border-gray-200">
-                        <td className="px-6 py-4 hidden sm:table-cell">{index + 1}</td>
-                        <td className="px-6 py-4">
-                          {
-                            (openQuestionCount > 0)? <div className="mb-2">{openQuestionCount} × {OPEN_QUESTION}</div> : ""
-                          }
-                          {
-                            (choiceQuestionCount > 0)? <div className="mb-2">{choiceQuestionCount} × {CHOICE_QUESTION}</div> : ""
-                          }
-                          {
-                            (videoQuestionCount > 0)? <div>{videoQuestionCount} × {VIDEO_QUESTION}</div> : ""
-                          }
-                        </td>
-                        <td className="px-6 py-4 ">{value.timeLimit} Minutes</td>
-                      </tr>
-                    )
-                  })
-                }
+                <tr className="border-b border-gray-200">
+                  <td className="px-6 py-4 hidden sm:table-cell">1</td>
+                  <td className="px-6 py-4">
+                    1 × Excel Question
+                    <br />
+                    1 × Open Question
+                    <br />5 × Multiple Choice Question
+                  </td>
+                  <td className="px-6 py-4 ">40 Minutes</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="px-6 py-4 hidden sm:table-cell">2</td>
+                  <td className="px-6 py-4">1 × Open Question</td>
+                  <td className="px-6 py-4 ">15 Minutes</td>
+                </tr>
+                <tr className="border-b border-gray-200">
+                  <td className="px-6 py-4 hidden sm:table-cell">3</td>
+                  <td className="px-6 py-4">4 × Multiple Choice Question</td>
+                  <td className="px-6 py-4 ">10 Minutes</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 hidden sm:table-cell">4</td>
+                  <td className="px-6 py-4">1 × Video</td>
+                  <td className="px-6 py-4 ">10 Minutes</td>
+                </tr>
               </tbody>
             </table>
           </div>

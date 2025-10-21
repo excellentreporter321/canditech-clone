@@ -6,9 +6,8 @@ interface FormData {
   last_name: string;
   email: string;
   phone: string;
-  work_experience: number;
-  social_link: string;
-  checkbox: boolean;
+  checkbox1: boolean;
+  checkbox2: boolean;
 }
 
 interface FormErrors {
@@ -16,9 +15,7 @@ interface FormErrors {
   last_name?: string;
   email?: string;
   phone?: string;
-  work_experience?: string;
-  social_link?: string;
-  checkbox?: string;
+  checkbox2?: string;
 }
 
 const AssessmentForm: React.FC = () => {
@@ -28,9 +25,8 @@ const AssessmentForm: React.FC = () => {
     last_name: "",
     email: "",
     phone: "",
-    work_experience: 5,
-    social_link: "",
-    checkbox: false
+    checkbox1: false,
+    checkbox2: false,
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -68,10 +64,8 @@ const AssessmentForm: React.FC = () => {
     else if (!/\S+@\S+\.\S+/.test(formData.email))
       newErrors.email = "Invalid email format";
     if (!formData.phone) newErrors.phone = "Phone number is required";
-    if (!formData.work_experience) newErrors.work_experience = "Work Experience is required";
-    if (!formData.social_link) newErrors.social_link = "Social Link is required";
-    if (!formData.checkbox)
-      newErrors.checkbox = "You must accept terms & privacy policy";
+    if (!formData.checkbox2)
+      newErrors.checkbox2 = "You must accept terms & privacy policy";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -90,19 +84,14 @@ const AssessmentForm: React.FC = () => {
     console.log(formData);
     setTimeout(() => {
       localStorage.setItem(`user`, formData.email);
-
-      //  Call Start Endpoint
-
-      //  Navigate To Assessment Page
       navigate("assessment");
       setFormData({
         first_name: "",
         last_name: "",
         email: "",
         phone: "",
-        work_experience: 5,
-        social_link: "",
-        checkbox: false,
+        checkbox1: false,
+        checkbox2: false,
       });
       setErrors({});
       setLoading(false);
@@ -111,7 +100,7 @@ const AssessmentForm: React.FC = () => {
 
   // Utility classes for error/normal inputs
   const inputClasses = (field: keyof FormErrors) =>
-    `peer block w-full bg-transparent pt-5 pb-2 px-3 text-sm placeholder-transparent 
+    `peer block w-full bg-transparent pt-5 pb-2  text-sm placeholder-transparent 
      focus:outline-none border-0 border-b 
      ${
        errors[field]
@@ -120,7 +109,7 @@ const AssessmentForm: React.FC = () => {
      }`;
 
   const labelClasses = (field: keyof FormErrors) =>
-    `absolute left-3 top-1 text-sm transition-all 
+    `absolute  top-1 text-sm transition-all 
      peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base 
      peer-focus:top-1 peer-focus:text-sm
      ${
@@ -213,52 +202,29 @@ const AssessmentForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Work Experience + Social Links */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="relative z-0 w-full">
-            <input
-              type="number"
-              name="work_experience"
-              value={formData.work_experience}
-              onChange={handleChange}
-              className={inputClasses("work_experience")}
-              placeholder=" "
-            />
-            <label htmlFor="work_experience" className={labelClasses("work_experience")}>
-              Work Experience(in years)
-            </label>
-            {errors.work_experience && (
-              <p className="text-red-500 text-xs mt-1">{errors.work_experience}</p>
-            )}
-          </div>
-
-          <div className="relative z-0 w-full">
-            <input
-              type="text"
-              name="social_link"
-              value={formData.social_link}
-              onChange={handleChange}
-              className={inputClasses("social_link")}
-              placeholder=" "
-            />
-            <label htmlFor="social_link" className={labelClasses("social_link")}>
-              Social links(LinkedIn, Twitter, ...)
-            </label>
-            {errors.social_link && (
-              <p className="text-red-500 text-xs mt-1">{errors.social_link}</p>
-            )}
-          </div>
-        </div>
-
-        {/* Checkbox */}
+        {/* Checkbox 1 */}
         <div className="flex items-start space-x-2">
           <input
             type="checkbox"
-            name="checkbox"
-            checked={formData.checkbox}
+            name="checkbox1"
+            checked={formData.checkbox1}
             onChange={handleChange}
-            className={`hover:cursor-pointer mt-1 w-4 h-4 shrink-0 accent-[#6c5ce7]  ${
-              errors.checkbox ? "border-red-500" : ""
+            className="mt-1 w-4 h-4 shrink-0 accent-[#6c5ce7]"
+          />
+          <label className="text-gray-700 text-sm sm:text-base">
+            Enable accessibility plugin
+          </label>
+        </div>
+
+        {/* Checkbox 2 */}
+        <div className="flex items-start space-x-2">
+          <input
+            type="checkbox"
+            name="checkbox2"
+            checked={formData.checkbox2}
+            onChange={handleChange}
+            className={`mt-1 w-4 h-4 shrink-0 accent-[#6c5ce7]  ${
+              errors.checkbox2 ? "border-red-500" : ""
             }`}
           />
           <label className="text-gray-700 text-sm sm:text-base">
@@ -273,8 +239,8 @@ const AssessmentForm: React.FC = () => {
             .
           </label>
         </div>
-        {errors.checkbox && (
-          <p className="text-red-500 text-xs mt-1">{errors.checkbox}</p>
+        {errors.checkbox2 && (
+          <p className="text-red-500 text-xs mt-1">{errors.checkbox2}</p>
         )}
         {/* Submit */}
         <div className="flex justify-center">
@@ -283,7 +249,7 @@ const AssessmentForm: React.FC = () => {
             disabled={loading}
             className="bg-[rgb(114,103,240)] flex items-center justify-center gap-2 
                         text-white rounded hover:bg-[rgb(114,103,240)] disabled:opacity-70 
-                        w-[221px] h-[44px] hover:cursor-pointer"
+                        w-[221px] h-[44px]"
           >
             {loading ? (
               <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

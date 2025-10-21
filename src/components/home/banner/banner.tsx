@@ -1,9 +1,6 @@
 import React from "react";
-import { assessmentDetails, PLATFORM_NAME } from "../../../config/config";
 
 const Banner: React.FC = () => {
-  const assessment = assessmentDetails[0];
-
   const smoothScroll = (targetId: string, duration = 1000) => {
     const target = document.getElementById(targetId);
     if (!target) return;
@@ -39,7 +36,7 @@ const Banner: React.FC = () => {
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
-    smoothScroll("instructions", 500); // 500ms = 0.5s for slower scroll
+    smoothScroll("instructions", 1500); // 1500ms = 1.5s for slower scroll
   };
 
   return (
@@ -66,13 +63,13 @@ const Banner: React.FC = () => {
 
       {/* Banner Text */}
       <div className="relative z-10 px-4 w-full md:w-4/6 mx-auto">
-        <h2 className="text-lg sm:text-2xl md:text-2xl font-semibold">
+        <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold">
           Hey Candidate,
         </h2>
-        <p className="mt-4 text-lg sm:text-lg md:text-lg leading-relaxed">
-          Thank you for your interest in {PLATFORM_NAME}! We’re excited to invite
-          you to take the <span className="text-xl sm:text-xl md:text-xl font-bold">{assessment.company} - {assessment.role}</span> Associate Test. <br />
-          The test will take up to 30 minutes. <br />
+        <p className="mt-4 text-lg sm:text-lg md:text-xl leading-relaxed">
+          Thank you for your interest in Drvpatchhub! We’re excited to invite
+          you to take the Digital Marketing Associate Test. <br />
+          The test will take up to 75 minutes. <br />
           Please carefully read the instructions below before starting. Good
           luck!
         </p>

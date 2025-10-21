@@ -1,5 +1,5 @@
 import PageHeader from "../../shared/pageHeader";
-import { PLATFORM_NAME } from "../../../config/config";
+
 
 export default function AssessmentDonePage() {
   return (
@@ -20,7 +20,7 @@ export default function AssessmentDonePage() {
                         <p className="text-xl font-medium text-gray-600 mb-2">
                         Thank you for taking the time to complete this survey.
                         </p>
-                        <p className="text-lg font-semibold text-[#6c5ce7]">{PLATFORM_NAME} Team</p>
+                        <p className="text-lg font-semibold text-[#6c5ce7]">Canditech Team</p>
                     </div>
                 </div>
             </main>

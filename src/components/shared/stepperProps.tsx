@@ -1,24 +1,21 @@
 import React from "react";
 
-import { assessmentDetails } from "../../config/config";
-
 interface StepperProps {
   currentStep: number;
 }
 
 const Stepper: React.FC<StepperProps> = ({ currentStep }) => {
-  const assessment = assessmentDetails[0];
-  const steps = assessment.allSteps.map((value: any, index: any) => {
-    return {
-      id: index + 1,
-      label: value.stepName
-    }
-  });
+  const steps = [
+    { id: 1, label: "Analysis & optimization" },
+    { id: 2, label: "Creating a marketing plan" },
+    { id: 3, label: "Quantitative reasoning" },
+    { id: 4, label: "Video question" },
+  ];
 
   return (
     <div className="w-full flex md:flex-col items-center ">
       <div className="flex w-[80%] md:w-full items-center  p-2 sm:p-4 overflow-x-auto">
-        {steps.map((step: any, index: any) => (
+        {steps.map((step, index) => (
           <div key={step.id} className="flex items-center flex-1 min-w-[50px] sm:min-w-0">
             <div className="flex items-center gap-2 relative z-10">
               <div
